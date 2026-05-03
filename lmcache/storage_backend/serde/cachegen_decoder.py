@@ -1,7 +1,7 @@
 from typing import List, Optional
 
 import torch
-import torchac_cuda  # type: ignore
+# type: ignore
 
 import lmcache.storage_backend.serde.cachegen_basics as CGBasics
 from lmcache.config import LMCacheEngineConfig, LMCacheEngineMetadata
@@ -58,6 +58,7 @@ def decode_chunk(
     Write the decode output in target_buffer
     Expected shape: [nlayers (kv in total), ntokens, nchannels]
     """
+    import torchac_cuda
     bytes_tensor = data_chunk.bytestream
     length_prefsum = (
         data_chunk.bytestream_lengths.flatten().cumsum(0).reshape(

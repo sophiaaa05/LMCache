@@ -1,7 +1,7 @@
 from typing import Dict, Tuple
 
 import torch
-import torchac_cuda  # type: ignore
+#import torchac_cuda  # type: ignore
 
 import lmcache.storage_backend.serde.cachegen_basics as CGBasics
 from lmcache.config import LMCacheEngineConfig, LMCacheEngineMetadata
@@ -252,6 +252,8 @@ def encode_ntokens(cdf_int, encode_input, output_buffer,
 
     :return byte_tensor: the byte tensor
     """
+    import torchac_cuda
+
     torchac_cuda.encode_fast_new(
         cdf_int,
         encode_input,
@@ -274,6 +276,7 @@ def encode_function(
     """
     Given the path to the original key value cache, encode the KV cache
     """
+    import torchac_cude
     num_heads, head_size = kv.shape[-2:]
     fp_k, fp_v = _split_kv(kv)
     nchannels = num_heads * head_size

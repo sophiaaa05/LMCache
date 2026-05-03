@@ -17,7 +17,7 @@ setup(
         "nvtx",
         "safetensors",
         "transformers",
-        "torchac_cuda >= 0.2.5",
+        #"torchac_cuda >= 0.2.5",
     ],
     classifiers=[
         # Trove classifiers
